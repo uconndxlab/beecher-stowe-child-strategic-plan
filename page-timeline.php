@@ -238,7 +238,18 @@ $timeline_items = new WP_Query($args);
                 ));
 
                 if (!empty($pagination_links)) {
+                    $allowed_pagination_html = array(
+                        'a' => array(
+                            'class' => true,
+                            'href' => true,
+                        ),
+                        'span' => array(
+                            'aria-current' => true,
+                            'class' => true,
+                        ),
+                    );
                     foreach ($pagination_links as $link) {
+                        $link = wp_kses($link, $allowed_pagination_html);
                         // Only modify the "next" page link to append content
                         if (strpos($link, 'next page-numbers')) {
                             echo str_replace('<a', '<a hx-get="' . esc_url(get_pagenum_link()) . '" hx-select="#timeline-app" hx-target="#timeline-app" hx-swap="beforeend"', $link);
