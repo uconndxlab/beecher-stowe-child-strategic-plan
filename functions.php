@@ -82,7 +82,6 @@ add_action( 'customize_register', 'sandc_titlebar_register' , 34);
 
 
 function beecher_stowe_scripts() {
-	wp_enqueue_script( 'bs-js', get_stylesheet_directory_uri() . '/js/custom.js', array( 'jquery' ));	
 	$stylesheet = get_theme_mod('themeColor');
 	if( $stylesheet ){
 		wp_enqueue_style( $stylesheet, get_stylesheet_directory_uri() . '/css/'.$stylesheet.'.css', array('cs-style') );
